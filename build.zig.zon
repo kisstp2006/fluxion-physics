@@ -17,24 +17,24 @@
         // 'vec.Vec2', found 'vec.Vec2'". Every package that names
         // `fluxion-math` names this commit.
         .fluxion_math = .{
-            .url = "git+https://github.com/kisstp2006/fluxion-math#92afdbddbf930369265d24136402c7eb5dd8f70e",
-            .hash = "fluxion_math-0.1.0-dfpZBeNUBAAwUMriLKaOTRBWGFmfY53_jyYuMUxkPYek",
+            .url = "git+https://github.com/kisstp2006/fluxion-math#1868bdb33577c9653d355f59ddd7ea1177b0cfaa",
+            .hash = "fluxion_math-0.1.0-dfpZBX_OGQDOAYcHTfGTFzjg8z8S6olSgZrJvIXVeW2f",
         },
 
         // What a step runs on: every core the machine has, or none at all in
         // a browser. Pinned to the same commit `fluxion-ecs` pins, so the
         // scheduler an engine already owns is the one this package takes.
         .fluxion_jobs = .{
-            .url = "git+https://github.com/kisstp2006/fluxion-jobs#92f1340ffcea225567ffb1564b00d276b88fd11f",
-            .hash = "fluxion_jobs-0.1.0-FBQYG6HWAABfncwNFYncNPBVrvx_i16S7Yd-Q6bpvCUW",
+            .url = "git+https://github.com/kisstp2006/fluxion-jobs#f802e082e672502a3bbdbc210ded429fbe35710b",
+            .hash = "fluxion_jobs-0.1.0-FBQYG6HWAACNCnD-7X5OyhHKbdMDMWlsMR6OdpcSwqxv",
         },
 
         // Generational handles: what a body and a shape are known by, so a
         // game holding one to a body that has been destroyed finds nothing
         // rather than whatever took its slot.
         .fluxion_id = .{
-            .url = "git+https://github.com/kisstp2006/fluxion-id#a52c29dfe5ac0a49a5d5469cdc1a4fb96b799ccc",
-            .hash = "fluxion_id-0.1.0--9Hv-nGFAQAW36SvJvMB6L1nUNErZzh7JC0-nRPlrotw",
+            .url = "git+https://github.com/kisstp2006/fluxion-id#e3edea27d6f400116a95c0a80c08db9e4d134f12",
+            .hash = "fluxion_id-0.1.0--9Hv-iARBQBEDRul1NUEj0YIkC26XNewehht9xldmQsK",
         },
     },
     .paths = .{
