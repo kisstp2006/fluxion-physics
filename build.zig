@@ -30,7 +30,7 @@ pub fn build(b: *std.Build) void {
 
     const run_example = b.addRunArtifact(example);
     run_example.step.dependOn(b.getInstallStep());
-    if (b.args) |args| run_example.addArgs(args);
+    run_example.addPassthruArgs();
     b.step("example", "Build and run the demo program").dependOn(&run_example.step);
 
     test_step.dependOn(&b.addRunArtifact(b.addTest(.{
@@ -45,11 +45,11 @@ pub fn build(b: *std.Build) void {
     // wasm32-freestanding whatever -Dtarget says, because that is the only
     // target a browser loads.
     const wasm_target = b.resolveTargetQuery(.{ .cpu_arch = .wasm32, .os_tag = .freestanding });
-    const wasm_mod = module(b, wasm_target, .ReleaseSmall, .private);
+    const wasm_mod = module(b, wasm_target, .small, .private);
     const web_mod = b.createModule(.{
         .root_source_file = b.path("examples/web.zig"),
         .target = wasm_target,
-        .optimize = .ReleaseSmall,
+        .optimize = .small,
         .imports = &.{.{ .name = "fluxion_physics", .module = wasm_mod }},
     });
     const web = b.addExecutable(.{ .name = "fluxion-physics-web", .root_module = web_mod });
@@ -81,7 +81,7 @@ pub fn build(b: *std.Build) void {
 fn module(
     b: *std.Build,
     target: std.Build.ResolvedTarget,
-    optimize: std.builtin.OptimizeMode,
+    optimize: std.lang.Optimize,
     /// `.private` for the browser example's, which is built for wasm whatever
     /// the target and must not take the name a consumer - one built for a
     /// browser too - asks for.

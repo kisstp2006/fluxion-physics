@@ -155,7 +155,7 @@ test "the sweep finds the overlapping pairs and only those" {
 
     try testing.expectEqualSlices(u32, &.{ 4, 0, 1, 3, 2 }, sweep.order.items);
     try testing.expectEqual(@as(usize, 3), pairs.items.len);
-    var seen = [_]bool{false} ** 5;
+    var seen = @as([5]bool, @splat(false));
     for (pairs.items) |p| {
         try testing.expect(p.a < p.b);
         try testing.expect(boxes[p.a].overlaps(boxes[p.b]));

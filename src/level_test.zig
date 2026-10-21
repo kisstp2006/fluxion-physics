@@ -129,7 +129,7 @@ test "a level in the tree answers every query as asking each shape in turn does"
     // A box finds the same tiles, however many.
     const Tags = struct {
         world: *World,
-        seen: std.bit_set.IntegerBitSet(400) = .initEmpty(),
+        seen: std.bit_set.Integer(400) = .empty,
         fn visit(self: *@This(), s: physics.ShapeId) bool {
             self.seen.set(@intCast(self.world.shape(s).?.def.user_data));
             return true;

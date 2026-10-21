@@ -1,6 +1,6 @@
 # Fluxion Physics
 
-Rigid bodies in a plane. For Zig 0.16, on every core the machine has or on
+Rigid bodies in a plane. For Zig 0.17, on every core the machine has or on
 none at all, which is the browser.
 
 | Module | What it is |

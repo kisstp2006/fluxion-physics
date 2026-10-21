@@ -267,7 +267,7 @@ export fn joints() u32 {
         if (count * joint_record_len >= joint_records.len) break;
         const anchors = w.jointAnchors(entry.value);
         const r = joint_records[count * joint_record_len ..][0..joint_record_len];
-        r[0] = @floatFromInt(@intFromEnum(entry.value.kind));
+        r[0] = @floatFromInt(@backingInt(entry.value.kind));
         r[1] = anchors[0].x;
         r[2] = anchors[0].y;
         r[3] = anchors[1].x;
