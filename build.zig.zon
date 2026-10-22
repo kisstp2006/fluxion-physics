@@ -2,7 +2,7 @@
 
 .{
     .name = .fluxion_physics,
-    .version = "0.2.0",
+    .version = "0.2.1",
     .minimum_zig_version = "0.17.0",
     .fingerprint = 0xc22dc0eeaedc8b76,
     .dependencies = .{
