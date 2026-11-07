@@ -17,8 +17,8 @@
         // 'vec.Vec2', found 'vec.Vec2'". Every package that names
         // `fluxion-math` names this commit.
         .fluxion_math = .{
-            .url = "git+https://github.com/kisstp2006/fluxion-math#f293d43436e9c8f8fb2fb656732792597cf5ddfe",
-            .hash = "fluxion_math-0.3.0-dfpZBcFUBAC-eB5TEpCW-PdkIUGEurBEI8cTvyvbFc_r",
+            .url = "git+https://github.com/kisstp2006/fluxion-math#f66b501c26afc66cbfd3a039222d21d8a0aedfa8",
+            .hash = "fluxion_math-0.3.0-dfpZBebsBwChI84wBiqg5vGYW6RMxVCFWu1pBL0xHex4",
         },
 
         // What a step runs on: every core the machine has, or none at all in
