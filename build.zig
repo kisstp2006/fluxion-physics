@@ -38,6 +38,21 @@ pub fn build(b: *std.Build) void {
         .root_module = example_mod,
     })).step);
 
+    // zig build bench [-- --out physics.json]: steps at several body counts
+    // and worker counts, the broad and narrow phase alone, queries against a
+    // level and stacks, all built from a fixed seed. Always optimised: a
+    // debug build's timings say nothing.
+    const bench_optimize: std.lang.Optimize = if (optimize == .debug) .fast else optimize;
+    const bench = b.addExecutable(.{ .name = "fluxion-physics-bench", .root_module = b.createModule(.{
+        .root_source_file = b.path("bench/bench.zig"),
+        .target = target,
+        .optimize = bench_optimize,
+        .imports = &.{.{ .name = "fluxion_physics", .module = module(b, target, bench_optimize, .private) }},
+    }) });
+    const run_bench = b.addRunArtifact(bench);
+    run_bench.addPassthruArgs();
+    b.step("bench", "Time steps, broad and narrow phase, queries and stacks").dependOn(&run_bench.step);
+
     // zig build web -> zig-out/web/{index.html, fluxion-physics-web.wasm}
     //
     // The same library in a browser: no threads, so the scheduler has no

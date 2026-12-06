@@ -463,6 +463,7 @@ not in a browser later.
 zig build test        # run the test suite, and build the wasm
 zig build example     # a heap in a bowl, with every core and with none
 zig build web         # the browser example into zig-out/web
+zig build bench       # timings; -- --out physics.json writes them as fluxion-bench-v1
 zig build docs        # generate API docs into zig-out/docs
 ```
 
