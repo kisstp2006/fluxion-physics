@@ -2,46 +2,40 @@
 
 .{
     .name = .fluxion_physics,
-    .version = "0.2.1",
+    .version = "0.3.0",
     .minimum_zig_version = "0.17.0",
     .fingerprint = 0xc22dc0eeaedc8b76,
     .dependencies = .{
-        // `Vec2`, and the arithmetic on it. A rigid body is a position, a
-        // velocity and a force, and every one of those is this type.
-        //
-        // **Pinned rather than a path, and it has to be.** A body's position
-        // is handed to the engine as a `math.Vec2`, and the engine's own copy
-        // of that type is the one `fluxion-rhi` pins. A package is identified
-        // by where it came from: a path here and a pin there would be two
-        // copies of one library, and the compiler would say "expected type
-        // 'vec.Vec2', found 'vec.Vec2'". Every package that names
-        // `fluxion-math` names this commit.
+        // fluxion_basics.h: the export macros, and a browser build's stand-ins
+        // for a C library.
+        .fluxion_foundation = .{
+            .url = "git+https://github.com/kisstp2006/fluxion-foundation#e6d840da6883e2604f55a140177b3cc8814498c1",
+            .hash = "fluxion_foundation-0.1.0-mkzx8FxDAAC21koYy6Gfa0wpFwQV0-8AuOrBLZsegVpZ",
+        },
+        // fx_math_vec2 and its arithmetic, inline from the header: a body's
+        // position is one, and every operation on it is that library's.
         .fluxion_math = .{
             .url = "git+https://github.com/kisstp2006/fluxion-math#a62db408cbf4ac095601b93e62e50bb9946c1383",
             .hash = "fluxion_math-0.3.0-dfpZBVvICQBESX_Kxz_h8DUuja5rMYIqvS1R6aRafUf8",
         },
-
-        // What a step runs on: every core the machine has, or none at all in
-        // a browser. Pinned to the same commit `fluxion-ecs` pins, so the
-        // scheduler an engine already owns is the one this package takes.
-        .fluxion_jobs = .{
-            .url = "git+https://github.com/kisstp2006/fluxion-jobs#5c3424b99467c05a55a1925c70a8294869069d34",
-            .hash = "fluxion_jobs-0.2.1-FBQYGxwUAwBWE4DBi8Z9yfxwrpUKJab9IDPRvnz7T-KY",
-        },
-
-        // Generational handles: what a body and a shape are known by, so a
-        // game holding one to a body that has been destroyed finds nothing
-        // rather than whatever took its slot.
+        // Generational handles: what a body, a shape and a joint are known by.
         .fluxion_id = .{
             .url = "git+https://github.com/kisstp2006/fluxion-id#004a0e93d8dbd3ec227854b3a256a0bd36d07812",
             .hash = "fluxion_id-0.2.1--9Hv-m_aAwDbzQHIkRiOMUVM6qLetKLouGSkFpk9A-JH",
+        },
+        // What a step runs on: every core the machine has, or none.
+        .fluxion_jobs = .{
+            .url = "git+https://github.com/kisstp2006/fluxion-jobs#5c3424b99467c05a55a1925c70a8294869069d34",
+            .hash = "fluxion_jobs-0.2.1-FBQYGxwUAwBWE4DBi8Z9yfxwrpUKJab9IDPRvnz7T-KY",
         },
     },
     .paths = .{
         "build.zig",
         "build.zig.zon",
-        "src",
-        "examples",
+        "Code",
+        "Tools",
+        "UnitTests",
+        "Data",
         "README.md",
         "LICENSE",
     },

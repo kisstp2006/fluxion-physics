@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PackageId>Fluxion.Physics</PackageId>
+    <Version>0.3.0</Version>
+    <Description>C# layer over the Fluxion Physics C core: rigid bodies in the plane, joints, continuous collision, one-way platforms, queries, rolling resistance, conveyors and hit events, the same to the bit as the Zig library was.</Description>
+    <!-- Where the shared library is: `zig build native` puts it in zig-out/bin (Windows) or zig-out/lib. -->
+    <FluxionPhysicsNativeDir Condition="'$(FluxionPhysicsNativeDir)' == '' and '$(OS)' == 'Windows_NT'">$(MSBuildThisFileDirectory)../../../../../zig-out/bin</FluxionPhysicsNativeDir>
+    <FluxionPhysicsNativeDir Condition="'$(FluxionPhysicsNativeDir)' == ''">$(MSBuildThisFileDirectory)../../../../../zig-out/lib</FluxionPhysicsNativeDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(FluxionPhysicsNativeDir)/*fluxion_physics.so;$(FluxionPhysicsNativeDir)/*fluxion_physics.dylib;$(FluxionPhysicsNativeDir)/*fluxion_physics.dll"
+          Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

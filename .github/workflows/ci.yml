@@ -1,0 +1,33 @@
+# The tests on Linux and on Windows, for each push to main and each pull
+# request: the C core from C, against the scenes the Zig library traced, the C3
+# module and the C# layer. The Linux job also builds for the web.
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Test
+        run: zig build test --summary all
+      - name: Test the C# layer
+        run: zig build test-managed --summary all
+      - name: Build for the web
+        if: runner.os == 'Linux'
+        run: zig build native -Dtarget=wasm32-freestanding --summary all
