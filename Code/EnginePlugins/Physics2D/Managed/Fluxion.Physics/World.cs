@@ -109,6 +109,10 @@ public sealed unsafe class World : IDisposable
     public Body BodyOf(Shape shape) => Native.ShapeBody(Core, shape);
 
     /// <summary>The shapes on a body.</summary>
+    /// <summary>The shape after <paramref name="shape"/> on its body, or none: from a body's <c>FirstShape</c>, every one
+    /// of its shapes without a list.</summary>
+    public Shape NextShapeOnBody(Shape shape) => Native.ShapeNextOnBody(Core, shape);
+
     public List<Shape> ShapesOf(Body body)
     {
         var all = new List<Shape>();
