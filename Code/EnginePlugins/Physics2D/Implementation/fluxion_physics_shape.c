@@ -122,18 +122,21 @@ PH_FN aabb geometry_aabb(const geometry *g, xform xf) {
     case FX_PHYSICS_CIRCLE: return aabb_center_box(xf_apply(xf, g->circle.center), v2_splat(g->circle.radius));
     case FX_PHYSICS_CAPSULE: {
         vec2 a = xf_apply(xf, g->capsule.center1), b = xf_apply(xf, g->capsule.center2);
-        aabb box = { v2_sub(v2_min(a, b), v2_splat(g->capsule.radius)), v2_add(v2_max(a, b), v2_splat(g->capsule.radius)) };
+        float r = g->capsule.radius;
+        aabb box = { { fx_math_minf(a.x, b.x) - r, fx_math_minf(a.y, b.y) - r }, { fx_math_maxf(a.x, b.x) + r, fx_math_maxf(a.y, b.y) + r } };
         return box;
     }
     default: {
+        /* One number at a time, as aabb_join. */
         const polygon *p = &g->polygon;
-        vec2 lo = xf_apply(xf, p->vertices[0]), hi = lo;
+        vec2 first = xf_apply(xf, p->vertices[0]);
+        float lo_x = first.x, lo_y = first.y, hi_x = first.x, hi_y = first.y;
         for (uint32_t i = 1; i < p->count; i++) {
             vec2 w = xf_apply(xf, p->vertices[i]);
-            lo = v2_min(lo, w);
-            hi = v2_max(hi, w);
+            lo_x = fx_math_minf(lo_x, w.x), lo_y = fx_math_minf(lo_y, w.y);
+            hi_x = fx_math_maxf(hi_x, w.x), hi_y = fx_math_maxf(hi_y, w.y);
         }
-        aabb box = { lo, hi };
+        aabb box = { { lo_x, lo_y }, { hi_x, hi_y } };
         return box;
     }
     }

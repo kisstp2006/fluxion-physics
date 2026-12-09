@@ -95,8 +95,12 @@ static inline xform xf_inv_mul(xform a, xform b) {
     return o;
 }
 
+/* fx_math_vec2_min and _max one number at a time: a vec2 handed back whole
+ * goes through an integer register on Windows, where clang makes each choice
+ * a branch, and in the tree's walks those branches are a coin toss. */
 static inline aabb aabb_join(aabb a, aabb b) {
-    aabb o = { v2_min(a.min, b.min), v2_max(a.max, b.max) };
+    aabb o = { { fx_math_minf(a.min.x, b.min.x), fx_math_minf(a.min.y, b.min.y) },
+               { fx_math_maxf(a.max.x, b.max.x), fx_math_maxf(a.max.y, b.max.y) } };
     return o;
 }
 static inline aabb aabb_grow(aabb a, float m) {
