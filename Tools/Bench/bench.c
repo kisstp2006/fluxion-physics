@@ -394,6 +394,105 @@ static void stack_run(context *c) {
     sink += fx_physics_touching_count(c->world);
 }
 
+/* ---- A tile map's chunks ------------------------------------------------------- */
+
+/* Sixty-four chunks of sixteen by sixteen sixteen-pixel tiles, each one static
+ * body, as an engine builds a tile map's: a run of full tiles one box, and a
+ * ramp a triangle hulled from its three corners. Every fourth row a floor, a
+ * ramp where x + y is a multiple of seventeen, and each chunk's top left cell
+ * full: about sixteen shapes a chunk, the engines' tile bench. */
+enum { CHUNK_SIDE = 16, CHUNKS_ACROSS = 8, CHUNKS = CHUNKS_ACROSS * CHUNKS_ACROSS, CHUNK_SHAPES = 64, HULLS = 1000 };
+#define TILE 16.0f
+
+typedef struct chunks {
+    fx_physics_world *world;
+    fx_physics_body bodies[CHUNKS];
+    /* Each chunk's shapes made beforehand, to time adding them alone. */
+    fx_physics_geometry made[CHUNKS][CHUNK_SHAPES];
+    uint32_t made_count[CHUNKS];
+    bool prebuilt;
+    vec2 corners[HULLS][3];
+} chunks;
+
+static chunks tiles;
+
+/* 0 empty, 1 full, 2 a ramp. */
+static int tile_kind(int x, int y) {
+    if (x % CHUNK_SIDE == 0 && y % CHUNK_SIDE == 0) return 1;
+    if (y % 4 == 3) return 1;
+    return (x + y) % 17 == 0 ? 2 : 0;
+}
+
+/* A chunk's shapes in the order an engine finds them: row by row, a run of
+ * full tiles where it starts. */
+static uint32_t chunk_shapes(int chunk, fx_physics_geometry *out) {
+    int x0 = chunk % CHUNKS_ACROSS * CHUNK_SIDE, y0 = chunk / CHUNKS_ACROSS * CHUNK_SIDE;
+    uint32_t n = 0;
+    for (int y = y0; y < y0 + CHUNK_SIDE; y++) {
+        for (int x = x0; x < x0 + CHUNK_SIDE; x++) {
+            int kind = tile_kind(x, y);
+            if (kind && n == CHUNK_SHAPES) FAIL("a chunk's shapes");
+            if (kind == 2) {
+                vec2 corners[] = { v((float)x * TILE, (float)(y + 1) * TILE), v((float)(x + 1) * TILE, (float)y * TILE),
+                                   v((float)(x + 1) * TILE, (float)(y + 1) * TILE) };
+                TRY(fx_physics_polygon_from_points(corners, 3, &out[n++]));
+            } else if (kind == 1) {
+                int width = 1;
+                while (x + width < x0 + CHUNK_SIDE && tile_kind(x + width, y) == 1) width++;
+                out[n++] = fx_physics_offset_box((float)width * TILE / 2, TILE / 2, v(((float)x + (float)width / 2) * TILE, ((float)y + 0.5f) * TILE), 0);
+                x += width - 1;
+            }
+        }
+    }
+    return n;
+}
+
+static fx_physics_body make_chunk(int chunk) {
+    fx_physics_body_def d;
+    fx_physics_body_def_init(&d);
+    d.type = FX_PHYSICS_STATIC, d.user_data = 1;
+    fx_physics_body b;
+    TRY(fx_physics_body_create(tiles.world, &d, &b));
+    fx_physics_geometry built[CHUNK_SHAPES];
+    const fx_physics_geometry *shapes = tiles.made[chunk];
+    uint32_t count = tiles.made_count[chunk];
+    if (!tiles.prebuilt) count = chunk_shapes(chunk, built), shapes = built;
+    fx_physics_shape_def s;
+    fx_physics_shape_def_init(&s, shapes[0]);
+    s.user_data = 1;
+    for (uint32_t i = 0; i < count; i++) {
+        s.geometry = shapes[i];
+        TRY(fx_physics_shape_add(tiles.world, b, &s, NULL));
+    }
+    return b;
+}
+
+static void chunks_make(context *c) {
+    (void)c;
+    for (int i = 0; i < CHUNKS; i++) tiles.bodies[i] = make_chunk(i);
+}
+static void chunks_destroy(context *c) {
+    (void)c;
+    for (int i = 0; i < CHUNKS; i++) fx_physics_body_destroy(tiles.world, tiles.bodies[i]);
+}
+/* What an engine does when a cell of every chunk changes. */
+static void chunks_remake(context *c) {
+    (void)c;
+    for (int i = 0; i < CHUNKS; i++) {
+        fx_physics_body_destroy(tiles.world, tiles.bodies[i]);
+        tiles.bodies[i] = make_chunk(i);
+    }
+}
+static void chunks_none(context *c) { (void)c; }
+
+static void hulls(context *c) {
+    fx_physics_geometry g;
+    size_t made = 0;
+    for (int i = 0; i < HULLS; i++) made += fx_physics_polygon_from_points(tiles.corners[i], 3, &g) == FX_PHYSICS_OK;
+    c->hits = made;
+    sink += made;
+}
+
 /* ---- Timing and the fluxion-bench-v1 file ------------------------------------- */
 
 typedef struct result {
@@ -607,6 +706,44 @@ int main(int argc, char **argv) {
                  bodies, STACK_STEPS, fabsf(now.x - c.top_start.x), now.y - c.top_start.y, fx_physics_awake_count(c.world), per_second(r, 1));
         report(r);
         step_teardown(&c);
+    }
+
+    /* ---- a tile map's chunks: each one static body, made again */
+    static const struct { const char *name; op_fn setup, op, teardown; bool prebuilt; } chunk_cases[] = {
+        { "chunk-remade-64", chunks_none, chunks_remake, chunks_none, false },
+        { "chunk-destroyed-64", chunks_none, chunks_destroy, chunks_make, false },
+        { "chunk-made-64", chunks_destroy, chunks_make, chunks_none, false },
+        { "chunk-made-prebuilt-64", chunks_destroy, chunks_make, chunks_none, true } };
+    bool any_chunk = wants("hull-triangle-1000");
+    for (int k = 0; k < 4; k++) any_chunk |= wants(chunk_cases[k].name);
+    if (any_chunk) {
+        tiles.world = open_world(true);
+        size_t shapes = 0;
+        for (int i = 0; i < CHUNKS; i++) shapes += tiles.made_count[i] = chunk_shapes(i, tiles.made[i]);
+        chunks_make(NULL);
+        for (int k = 0; k < 4; k++) {
+            if (!wants(chunk_cases[k].name)) continue;
+            tiles.prebuilt = chunk_cases[k].prebuilt;
+            context c = { 0 };
+            result *r = time_with_setup(chunk_cases[k].name, &c, chunk_cases[k].setup, chunk_cases[k].op, chunk_cases[k].teardown, 1);
+            snprintf(r->extra, sizeof r->extra, "\"chunks\": %d, \"shapes\": %zu, \"ns_per_chunk\": %.1f, \"ns_per_shape\": %.1f",
+                     CHUNKS, shapes, ns_per(r, CHUNKS), ns_per(r, shapes));
+            report(r);
+        }
+        tiles.prebuilt = false;
+        if (fx_physics_body_count(tiles.world) != CHUNKS || fx_physics_shape_count(tiles.world) != shapes) FAIL("the chunks");
+        fx_physics_world_destroy(tiles.world);
+        if (wants("hull-triangle-1000")) {
+            prng seeded = prng_init(SEED + 3);
+            for (int i = 0; i < HULLS; i++) {
+                float x = rnd(&seeded) * 2000, y = rnd(&seeded) * 2000;
+                tiles.corners[i][0] = v(x, y + TILE), tiles.corners[i][1] = v(x + TILE, y), tiles.corners[i][2] = v(x + TILE, y + TILE);
+            }
+            context c = { 0 };
+            result *r = time_repeated("hull-triangle-1000", &c, hulls);
+            snprintf(r->extra, sizeof r->extra, "\"hulls\": %d, \"made\": %zu, \"ns_per_hull\": %.1f", HULLS, c.hits, ns_per(r, HULLS));
+            report(r);
+        }
     }
 
     for (int s = 0; s < 3; s++) free(settled[s]);
