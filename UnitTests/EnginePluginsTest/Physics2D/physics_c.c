@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* The C API from C: shapes, pairs, the world, sleep, sensors, one-way floors,
  * queries, joints and the sweep, as the Zig library's tests asked them; the
  * three things the C core adds; then the scenes, to the bit against the Zig

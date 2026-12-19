@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-2-Clause
+// SPDX-License-Identifier: MIT OR Apache-2.0
 // The C# layer against the C core: layouts, a ball on a floor, joints, queries,
 // events, the three things the C core adds, and the Zig library's pile scene
 // made again from C# to the bit. Run with `zig build test-managed`.

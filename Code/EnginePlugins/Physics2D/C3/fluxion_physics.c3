@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSD-2-Clause
+// SPDX-License-Identifier: MIT OR Apache-2.0
 <*
  Fluxion Physics for C3: rigid bodies in the plane, through its C core
  (../fluxion_physics.h). Link the static library (`zig build native` ->

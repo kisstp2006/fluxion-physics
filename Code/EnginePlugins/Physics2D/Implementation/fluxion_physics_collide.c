@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* Where two shapes touch, and how deep: a manifold of one or two points.
  *
  * Polygons pair as Box2D v3 pairs them - the face that separates them most,

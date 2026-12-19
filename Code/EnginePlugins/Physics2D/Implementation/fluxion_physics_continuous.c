@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* Where a fast body first touched something, and whether it matters.
  *
  * Conservative advancement: step along the path by the gap over the fastest

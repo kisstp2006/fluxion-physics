@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* One step: which pairs are near (a sweep of the moving shapes, the level's
  * tree for the rest), where they touch, contacts and joints solved soft over
  * substeps and coloured across the cores, fast bodies swept back to where

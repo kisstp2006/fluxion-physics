@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* The level's shapes in a tree of boxes (Box2D's dynamic tree, kept balanced
  * by rotations), so what is near a box or along a ray is found without
  * looking at everything. */

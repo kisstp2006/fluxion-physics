@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* Circles, capsules and convex polygons: their boxes, what they weigh, the
  * hull a polygon is built as, and the defaults a definition starts from. */
 #include "fluxion_physics_internal.h"

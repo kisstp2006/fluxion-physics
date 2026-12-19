@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* A contact as the solver sees it: prepared once a step, warm started from
  * what it pushed with last step, solved soft and then relaxed each substep,
  * and given its bounce at the end. Two points that would fight are solved

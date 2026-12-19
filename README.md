@@ -291,7 +291,8 @@ Zig library, and the browser demo (`zig build web`) went with it.
 
 ## Licence
 
-`BSD-2-Clause`. See [LICENSE](LICENSE). `fluxion_physics_trig.c` is
-`BSD-2-Clause AND MIT`: its sine, cosine and arc tangent are musl's (MIT), from
-FreeBSD's (Sun Microsystems' notice), so that the numbers are the same on every
-platform and the same as the Zig library's.
+`MIT OR Apache-2.0`, at your option. See [LICENSE-MIT](LICENSE-MIT) and
+[LICENSE-APACHE](LICENSE-APACHE). `fluxion_physics_trig.c` is
+`(MIT OR Apache-2.0) AND MIT`: its sine, cosine and arc tangent are musl's
+(MIT), from FreeBSD's (Sun Microsystems' notice), so that the numbers are the
+same on every platform and the same as the Zig library's.

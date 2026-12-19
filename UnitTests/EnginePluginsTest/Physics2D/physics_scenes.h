@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #ifndef PHYSICS_SCENES_H
 #define PHYSICS_SCENES_H
 

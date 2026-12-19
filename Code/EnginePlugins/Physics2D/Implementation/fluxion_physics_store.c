@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* Where things are kept: growing arrays, the handle tables, and two open
  * addressing maps - counts by a body pair, and touching pairs of shapes. */
 #include "fluxion_physics_internal.h"

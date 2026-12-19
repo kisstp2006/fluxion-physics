@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* The scenes the Zig library was run through, run again here: every body's
  * centre, angle, velocities and sleep, every joint's reaction, the counts and
  * the queries' answers, as bits, against what the Zig library wrote. Every

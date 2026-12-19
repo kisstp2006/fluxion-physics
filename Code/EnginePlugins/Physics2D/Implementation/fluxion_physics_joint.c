@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* Joints: distance (rod, rope, spring), revolute (hinge), prismatic (slider),
  * weld, mouse and wheel. Each is prepared once a step and before each relax
  * pass, warm started, and solved soft - every rigid part a stiff damped

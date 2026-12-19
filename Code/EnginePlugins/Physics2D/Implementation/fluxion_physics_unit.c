@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* The core as one translation unit: what one file calls in another, a step's
  * callbacks into the tree and the sweep included, is inlined across files, as
  * the Zig library was compiled whole. The files stay the source; this is

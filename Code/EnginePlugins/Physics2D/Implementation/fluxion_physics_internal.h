@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* What the parts of the core share: the arithmetic, the tables, the world.
  *
  * Every float operation is the Zig library's, in its order: the core is built

@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* Questions between steps: the first thing along a ray, what is under a
  * point, where a shape carried along a line stops, what a shape overlaps,
  * and what is in a box. The level answers from its tree; the moving shapes

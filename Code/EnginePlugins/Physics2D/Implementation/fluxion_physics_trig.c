@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause AND MIT */
+/* SPDX-License-Identifier: (MIT OR Apache-2.0) AND MIT */
 /* Sine, cosine and arc tangent of a float, the core's own, so an angle turns
  * into the same rotation on every machine and every C library: these are
  * musl's sinf, cosf, atanf and atan2f (as Zig's compiler-rt and standard

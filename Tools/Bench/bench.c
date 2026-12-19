@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* The plane, timed: a step at a hundred, a thousand and ten thousand bodies,
  * on the caller alone and on every core; the broad phase and the narrow phase
  * of the same scene on their own; rays, shape casts and overlaps against a

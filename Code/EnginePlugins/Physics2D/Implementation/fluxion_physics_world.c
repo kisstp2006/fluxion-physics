@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: BSD-2-Clause */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* The world's contents: bodies, the shapes on them, joints and collision
  * exceptions; a body's mass from its shapes; and what a step left behind. */
 #include "fluxion_physics_internal.h"
