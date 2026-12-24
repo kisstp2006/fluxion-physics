@@ -269,6 +269,10 @@ zig build test-managed            # the C# layer (.NET 10)
 zig build bench [-- --out physics.json]
 ```
 
+On an x86-64 computer it is built for processors with AVX2 and FMA (x86-64-v3),
+whichever computer that is. `-Dcpu=` names another, `-Dcpu=native` its own; with
+`-Dtarget=` alone it is the plainest of that kind.
+
 [Fluxion Math](https://github.com/kisstp2006/fluxion-math) (inline, from its
 header), [Fluxion Id](https://github.com/kisstp2006/fluxion-id) and
 [Fluxion Jobs](https://github.com/kisstp2006/fluxion-jobs) are compiled into
