@@ -246,6 +246,8 @@ struct fx_jobs_jobs;
 FX_PHYSICS_API fx_physics_status fx_physics_world_create(const fx_physics_settings *settings, fx_physics_world **out);
 FX_PHYSICS_API void fx_physics_world_destroy(fx_physics_world *world);
 FX_PHYSICS_API const fx_physics_settings *fx_physics_world_settings(const fx_physics_world *world);
+/* Everything but the gravity, from the next step on; what is in the world stays in it. */
+FX_PHYSICS_API void fx_physics_world_set_settings(fx_physics_world *world, const fx_physics_settings *settings);
 FX_PHYSICS_API fx_physics_vec2 fx_physics_world_gravity(const fx_physics_world *world);
 FX_PHYSICS_API void fx_physics_world_set_gravity(fx_physics_world *world, fx_physics_vec2 gravity);
 

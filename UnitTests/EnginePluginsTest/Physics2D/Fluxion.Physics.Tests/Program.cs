@@ -172,6 +172,20 @@ static class Program
         Check(MathF.Abs(w.Get(ball).LinearVelocity.X + 2) < 0.05f, "the belt turned back");
     }
 
+    static void SettingsChanged()
+    {
+        using var w = new World(Settings.Default with { Gravity = Vector2.Zero, HasGravity = true });
+        var bullet = Ball(w, new(0, 0), 0.5f);
+        w.Get(bullet).LinearVelocity = new(1000, 0);
+        Steps(w, 1);
+        Check(MathF.Abs(w.Get(bullet).LinearVelocity.X - 400) < 0.01f, "no faster than the most");
+        w.Settings = w.Settings with { UnitsPerMetre = 100, Substeps = 2, Gravity = new(0, 50) };
+        w.Get(bullet).LinearVelocity = new(1000, 0);
+        Steps(w, 1);
+        Check(w.Get(bullet).LinearVelocity.X == 1000 && w.Get(bullet).LinearVelocity.Y == 0, "another length, and with it another most, in a world with a body in it");
+        Check(w.Settings is { UnitsPerMetre: 100, Substeps: 2, Gravity: { X: 0, Y: 0 } } && w.Gravity == Vector2.Zero, "the gravity stays what it is");
+    }
+
     static void SameWithWorkers()
     {
         using var jobs = new Scheduler();
@@ -298,6 +312,7 @@ static class Program
         Queries();
         Events();
         WhatTheCCoreAdds();
+        SettingsChanged();
         SameWithWorkers();
         if (args.Length > 0) ThePileToTheBit(args[0]);
         Console.WriteLine($"Fluxion.Physics: all {checks} checks passed");

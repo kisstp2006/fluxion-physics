@@ -311,6 +311,8 @@ fn World? create(Settings settings = settings())
 
 extern fn void World.destroy(self) @cname("fx_physics_world_destroy");
 extern fn Settings* World.settings(self) @cname("fx_physics_world_settings");
+<* All but the gravity, from the next step on. *>
+extern fn void World.set_settings(self, Settings* settings) @cname("fx_physics_world_set_settings");
 extern fn Vec2 World.gravity(self) @cname("fx_physics_world_gravity");
 extern fn void World.set_gravity(self, Vec2 gravity) @cname("fx_physics_world_set_gravity");
 extern fn usz World.body_count(self) @cname("fx_physics_body_count");

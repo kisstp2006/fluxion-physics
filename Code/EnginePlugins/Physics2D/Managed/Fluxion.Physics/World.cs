@@ -35,7 +35,13 @@ public sealed unsafe class World : IDisposable
         _core = null;
     }
 
-    public ref readonly Settings Settings => ref *Native.WorldSettings(Core);
+    /// <summary>What it steps with; set, all of it but the gravity holds from the next step on, and what is in the world stays
+    /// in it: <c>world.Settings = world.Settings with { Substeps = 8 }</c>.</summary>
+    public Settings Settings
+    {
+        get => *Native.WorldSettings(Core);
+        set => Native.WorldSetSettings(Core, &value);
+    }
 
     public Vector2 Gravity
     {

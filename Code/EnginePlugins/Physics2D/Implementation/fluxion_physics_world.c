@@ -55,6 +55,13 @@ void fx_physics_world_destroy(fx_physics_world *w) {
 }
 
 const fx_physics_settings *fx_physics_world_settings(const fx_physics_world *w) { return &w->settings; }
+void fx_physics_world_set_settings(fx_physics_world *w, const fx_physics_settings *settings) {
+    fx_physics_vec2 gravity = w->settings.gravity;
+    bool has_gravity = w->settings.has_gravity;
+    w->settings = *settings;
+    w->settings.gravity = gravity;
+    w->settings.has_gravity = has_gravity;
+}
 fx_physics_vec2 fx_physics_world_gravity(const fx_physics_world *w) { return w->gravity; }
 void fx_physics_world_set_gravity(fx_physics_world *w, fx_physics_vec2 gravity) { w->gravity = gravity; }
 size_t fx_physics_body_count(const fx_physics_world *w) { return w->body_table.live; }

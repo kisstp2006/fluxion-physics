@@ -108,6 +108,10 @@ internal static unsafe partial class Native
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     internal static partial Settings* WorldSettings(void* world);
 
+    [LibraryImport(Library, EntryPoint = "fx_physics_world_set_settings")]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    internal static partial void WorldSetSettings(void* world, Settings* settings);
+
     [LibraryImport(Library, EntryPoint = "fx_physics_world_gravity")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     internal static partial Vector2 WorldGravity(void* world);
